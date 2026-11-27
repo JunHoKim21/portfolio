@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>에이전시 포트폴리오 레퍼런스 리스트 (중소 업체 타깃)</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #181a1f;
+      --muted: #5f6672;
+      --border: #e5e8ee;
+      --primary: #1f4ce0;
+      --primary-soft: #eef3ff;
+      --green: #147a4b;
+      --green-soft: #e9f7f0;
+      --amber: #a85b00;
+      --amber-soft: #fff4e5;
+      --gray-badge-bg: #f0f2f5;
+      --gray-badge-text: #59606d;
+      --red-badge-bg: #fdeeee;
+      --red-badge-text: #c23934;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 40px 20px 64px;
+      word-break: keep-all;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .summary-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .summary-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .summary-desc {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 24px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .section-note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    thead th {
+      text-align: left;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f9fafb;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #fafbfd;
+    }
+
+    .col-industry {
+      width: 22%;
+      font-weight: 700;
+    }
+
+    .col-site {
+      width: 24%;
+    }
+
+    .col-note {
+      width: 54%;
+      color: #323741;
+    }
+
+    .site-link {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .site-link:hover {
+      text-decoration: underline;
+    }
+
+    .site-url {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+      vertical-align: 1px;
+    }
+
+    .badge-must {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-pick {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .badge-alt {
+      background: var(--gray-badge-bg);
+      color: var(--gray-badge-text);
+    }
+
+    .badge-plus {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .badge-drop {
+      background: var(--red-badge-bg);
+      color: var(--red-badge-text);
+    }
+
+    .palette {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      display: inline-block;
+    }
+
+    .tips-box {
+      background: #f8faff;
+      border: 1px solid #d9e4ff;
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .tips-box h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #16338f;
+      margin-bottom: 10px;
+    }
+
+    .tips-box ul {
+      padding-left: 18px;
+      font-size: 14px;
+      color: #2b3445;
+    }
+
+    .tips-box li + li {
+      margin-top: 6px;
+    }
+
+    footer {
+      text-align: right;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+      section {
+        padding: 18px 16px;
+      }
+      .col-industry, .col-site, .col-note {
+        width: auto;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      section, .summary-card {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="eyebrow">WEB AGENCY PORTFOLIO CURATION</span>
+      <h1>포트폴리오 레퍼런스 최종 리스트 (중소 업체 타깃)</h1>
+      <p class="subtitle">대기업·과스펙 구조를 제외하고, 중소 병·의원 / 인테리어·건축 / 법인·세무·법률 수주에 최적화된 중복 없는 조합입니다.</p>
+    </header>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="summary-label">최소 핵심 조합</div>
+        <div class="summary-value">4개 구성</div>
+        <div class="summary-desc">세계로탑치과 + 엠레드/지우(택1) + 오늘의 인테리어 + 목헌</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">실전 완성형 조합 (추천)</div>
+        <div class="summary-value">5개 구성</div>
+        <div class="summary-desc">핵심 4개 + 해마종합건축사사무소(중견 B2B 아카이브)</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">제외 레퍼런스</div>
+        <div class="summary-value">4개 제외</div>
+        <div class="summary-desc">대기업 스케일(포레나·화우·코르디아) 및 중복(이제)</div>
+      </div>
+    </div>
+
+    <section>
+      <div class="section-head">
+        <h2>1. 최종 선정 리스트 (중소 업체 타깃)</h2>
+        <span class="section-note">엠레드 클리닉과 지우클리닉은 스타일이 겹치므로 1곳만 선택</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-industry">업종</th>
+              <th class="col-site">사이트</th>
+              <th class="col-note">비고</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-industry">병원 (프리미엄 브랜딩)</td>
+              <td class="col-site">
+                <a class="site-link" href="https://www.worldtopdental.com/" target="_blank" rel="noopener noreferrer">세계로탑치과 ↗</a>
+                <span class="site-url">worldtopdental.com</span>
+              </td>
+              <td class="col-note">
+                <span class="badge badge-must">필수</span>
+                <span class="palette" title="웜 아이보리 / 딥 브라운"><i class="dot" style="background:#f5f0e8"></i><i class="dot" style="background:#463b33"></i></span>
+                단독 개원 병원 고급화 모델. 층별 스티키 가이드(Floor Guide), 커스텀 커서, 5탭 이벤트 팝업
+              </td>
+            </tr>
+            <tr>
+              <td class="col-industry">병원 (상담 전환형)</td>
+              <td class="col-site">
+                <a class="site-link" href="https://nookref.com/site/4ab763f3-8964-4f5b-83e6-7397606bfb19" target="_blank" rel="noopener noreferrer">엠레드 클리닉 (nookref) ↗</a>
+                <span class="site-url">nookref.com/site/4ab763f3-...</span>
+              </td>
+              <td class="col-note">
+                <span class="badge badge-pick">택1 · 추천</span>
+                <span class="palette" title="화이트 / 퍼플블루"><i class="dot" style="background:#ffffff"></i><i class="dot" style="background:#4b49ac"></i></span>
+                3중 상담 신청 퍼널(GNB·플로팅·인라인), 카톡 퀵바, 유튜브/인스타 연동 등 DB 수집 특화
+              </td>
+            </tr>
+            <tr>
+              <td class="col-industry">병원 (정보·신뢰형)</td>
+              <td class="col-site">
+                <a class="site-link" href="https://jiwooclinic.co.kr/ko/treatments/lifting/" target="_blank" rel="noopener noreferrer">지우클리닉 ↗</a>
+                <span class="site-url">jiwooclinic.co.kr/ko/treatments/lifting/</span>
+              </td>
+              <td class="col-note">
+                <span class="badge badge-alt">택1 · 엠레드 대체</span>
+                <span class="palette" title="화이트 / 퍼플플럼"><i class="dot" style="background:#ffffff"></i><i class="dot" style="background:#5b3568"></i></span>
+                시술원리별 장비 카드, 비용·상담 FAQ 콜아웃, 빅데이터 수치, KAHF 인증·다국어 특화
+              </td>
+            </tr>
+            <tr>
+              <td class="col-industry">인테리어 (소규모 실속형)</td>
+              <td class="col-site">
+                <a class="site-link" href="https://todayinterior.com/project" target="_blank" rel="noopener noreferrer">오늘의 인테리어 ↗</a>
+                <span class="site-url">todayinterior.com/project</span>
+              </td>
+              <td class="col-note">
+                <span class="badge badge-must">필수</span>
+                <span class="palette" title="웜 크림 / 오렌지 / 브라운"><i class="dot" style="background:#f9f7f4"></i><i class="dot" style="background:#f06a24"></i><i class="dot" style="background:#6f5f53"></i></span>
+                [평형] 단지명 2열 시공사례 갤러리, 검색 모달, 간편 관리형 게시판 <strong>(※ 다크 톤 변주 추천)</strong>
+              </td>
+            </tr>
+            <tr>
+              <td class="col-industry">건축·공간 (중소~중견 B2B)</td>
+              <td class="col-site">
+                <a class="site-link" href="https://haemaarch.com/kr/index.php" target="_blank" rel="noopener noreferrer">해마종합건축사사무소 ↗</a>
+                <span class="site-url">haemaarch.com/kr/index.php</span>
+              </td>
+              <td class="col-note">
+                <span class="badge badge-plus">권장 (+1)</span>
+                <span class="palette" title="화이트 / 블랙 / 비비드 오렌지"><i class="dot" style="background:#ffffff"></i><i class="dot" style="background:#111111"></i><i class="dot" style="background:#f36f21"></i></span>
+                21슬라이드 스펙 오버레이, KPI 카운터, 카테고리별 클릭 프리뷰 스위처(B2B 전문성 어필)
+              </td>
+            </tr>
+            <tr>
+              <td class="col-industry">법인·세무·법률 (실무 전환형)</td>
+              <td class="col-site">
+                <a class="site-link" href="https://xn--w52bzji9aba940l3iu.com/" target="_blank" rel="noopener noreferrer">법무법인 목헌 ↗</a>
+                <span class="site-url">목헌 (xn--w52bzji9aba940l3iu.com)</span>
+              </td>
+              <td class="col-note">
+                <span class="badge badge-must">필수</span>
+                <span class="palette" title="화이트 / 로열 블루"><i class="dot" style="background:#ffffff"></i><i class="dot" style="background:#1c448e"></i></span>
+                히어로 검색, 10개 업무분야 탭, 구성원 슬라이드, 카카오맵+4종 길찾기, 전화·간편상담 <strong>(※ 세무법인 응용 가능)</strong>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>2. 제외 리스트 (참고)</h2>
+        <span class="section-note">중소 업체 타깃 대비 과스펙 또는 톤 중복으로 제외</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-industry">업종</th>
+              <th class="col-site">사이트</th>
+              <th class="col-note">비고</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-industry">복합상업 PR</td>
+              <td class="col-site">
+                <a class="site-link" href="https://cordia.co.kr/" target="_blank" rel="noopener noreferrer">코르디아 서울드래곤시티 ↗</a>
+                <span class="site-url">cordia.co.kr</span>
+              </td>
+              <td class="col-note">
+                <span class="badge badge-drop">제외</span>
+                대형 복합상업 분양 PR 마이크로사이트, 웜 아이보리 에디토리얼 톤 중복(세계로탑치과)
+              </td>
+            </tr>
+            <tr>
+              <td class="col-industry">대기업 주거 브랜드</td>
+              <td class="col-site">
+                <a class="site-link" href="https://www.forena.co.kr/" target="_blank" rel="noopener noreferrer">한화포레나 ↗</a>
+                <span class="site-url">forena.co.kr</span>
+              </td>
+              <td class="col-note">
+                <span class="badge badge-drop">제외</span>
+                대기업 아파트 포털 스케일(TV CF·6열 메가메뉴·분양 포털)로 중소 업체와 규모 괴리
+              </td>
+            </tr>
+            <tr>
+              <td class="col-industry">부티크 로펌</td>
+              <td class="col-site">
+                <a class="site-link" href="https://www.ejelaw.com/kr" target="_blank" rel="noopener noreferrer">법무법인 이제 ↗</a>
+                <span class="site-url">ejelaw.com/kr</span>
+              </td>
+              <td class="col-note">
+                <span class="badge badge-drop">제외</span>
+                2~3섹션 원페이지 압축형으로 기능 어필이 약하며, 오프화이트 세리프 톤 중복
+              </td>
+            </tr>
+            <tr>
+              <td class="col-industry">대형 로펌</td>
+              <td class="col-site">
+                <a class="site-link" href="https://www.hwawoo.com/kor/main?lang=ko" target="_blank" rel="noopener noreferrer">법무법인(유한) 화우 ↗</a>
+                <span class="site-url">hwawoo.com</span>
+              </td>
+              <td class="col-note">
+                <span class="badge badge-drop">제외</span>
+                국내 대형 종합로펌·4개국어·13개 전문센터·패밀리사이트 구조로 중소 타깃 대비 과스펙
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="tips-box">
+      <h3>포트폴리오 제작 시 실전 변주 팁</h3>
+      <ul>
+        <li><strong>세무법인 공백 해결:</strong> 현재 목록의 법인 레퍼런스가 모두 로펌이므로, <strong>법무법인 목헌</strong>의 구조(업무분야 탭·구성원·카카오맵·간편상담)를 그대로 활용해 <strong>중소 세무·회계법인</strong> 포트폴리오로 제작하면 세무/법인 수주 설득력이 크게 올라갑니다.</li>
+        <li><strong>다크 모드 공백 해결:</strong> 선정된 사이트들이 대부분 밝은 톤이므로, <strong>오늘의 인테리어</strong> 구조를 포트폴리오로 구현할 때 <strong>다크 차콜/블랙 모던 인테리어 톤</strong>으로 변주하면 전체 포트폴리오의 라이트↔다크 대비가 완성됩니다.</li>
+      </ul>
+    </div>
+
+    <footer>작성일: 2026-11-27 · 중소 업체 타깃 웹 에이전시 포트폴리오 큐레이션</footer>
+  </div>
+</body>
+</html>
