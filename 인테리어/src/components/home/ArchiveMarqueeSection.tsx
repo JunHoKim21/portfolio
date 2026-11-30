@@ -1,63 +1,41 @@
-"use client";
-
-import { useState } from "react";
 import Link from "next/link";
 import { siteContent } from "@/data/siteContent";
 
 export default function ArchiveMarqueeSection() {
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
-  const slides = [
-    ...siteContent.archiveMarquee.slides,
-    ...siteContent.archiveMarquee.slides,
-  ];
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const moveX = (e.clientX - rect.left - rect.width / 2) * 0.1;
-    const moveY = (e.clientY - rect.top - rect.height / 2) * 0.1;
-    setOffset({ x: moveX, y: moveY });
-  };
+  const { archiveMarquee } = siteContent;
+  const doubled = [...archiveMarquee.slides, ...archiveMarquee.slides];
 
   return (
-    <section className="d-section" data-header="dark">
-      <div className="title">
-        <div className="desc">
-          <h3>{siteContent.archiveMarquee.title}</h3>
-          <p>{siteContent.archiveMarquee.description}</p>
+    <section className="marquee-section" aria-label="아카이브 갤러리">
+      <div className="container-wide">
+        <div className="marquee-header">
+          <div className="section-title-group">
+            <span className="en-kicker">{archiveMarquee.kicker}</span>
+            <h2 className="section-h2">{archiveMarquee.title}</h2>
+            <p style={{ fontSize: 14.5, color: "var(--ink-muted)" }}>
+              {archiveMarquee.description}
+            </p>
+          </div>
+          <Link href={archiveMarquee.ctaHref} className="btn-solid">
+            {archiveMarquee.ctaLabel} →
+          </Link>
         </div>
-        <Link
-          href={siteContent.archiveMarquee.ctaHref}
-          className="plus"
-          aria-label="전체 시공사례 보기"
-        >
-          <img src={siteContent.archiveMarquee.plusIcon} alt="" />
-        </Link>
       </div>
 
-      <div className="slide">
-        <ul className="track">
-          {slides.map((src, idx) => (
-            <li key={`${src}-${idx}`}>
-              <Link href={siteContent.archiveMarquee.ctaHref}>
-                <img src={src} alt={`시공사례 아카이브 ${(idx % 12) + 1}`} />
-              </Link>
-            </li>
+      <div className="marquee-viewport">
+        <div className="marquee-track">
+          {doubled.map((item, idx) => (
+            <Link
+              key={`${item.slug}-${idx}`}
+              href={`/projects/${item.slug}`}
+              className="marquee-slide"
+            >
+              <div className="marquee-slide-img">
+                <img src={item.image} alt={item.title} />
+              </div>
+              <span className="marquee-slide-title">{item.title}</span>
+            </Link>
           ))}
-        </ul>
-
-        <div
-          className="slide-after"
-          onMouseMove={handleMouseMove}
-          onMouseLeave={() => setOffset({ x: 0, y: 0 })}
-        >
-          <Link
-            href={siteContent.archiveMarquee.ctaHref}
-            style={{
-              transform: `translate(${offset.x.toFixed(1)}px, ${offset.y.toFixed(1)}px)`,
-            }}
-          >
-            {siteContent.archiveMarquee.ctaLabel}
-          </Link>
         </div>
       </div>
     </section>

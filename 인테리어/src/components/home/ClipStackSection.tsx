@@ -6,8 +6,8 @@ import { siteContent } from "@/data/siteContent";
 export default function ClipStackSection() {
   const trackRef = useRef<HTMLElement | null>(null);
   const [progress, setProgress] = useState(0);
-  const images = siteContent.clipStack.images;
-  const layerCount = images.length - 1;
+  const slides = siteContent.clipStack.slides;
+  const layerCount = Math.max(slides.length - 1, 1);
 
   useEffect(() => {
     const onScroll = () => {
@@ -28,29 +28,25 @@ export default function ClipStackSection() {
     };
   }, []);
 
-  const activeIndex = Math.min(
-    images.length,
-    Math.floor(progress * layerCount) + 1
+  const activeIdx = Math.min(
+    slides.length - 1,
+    Math.floor(progress * layerCount + 0.35)
   );
+  const activeSlide = slides[activeIdx];
 
   return (
-    <section
-      id="M4"
-      ref={trackRef}
-      className="clip-stack-track"
-      data-header="dark"
-    >
+    <section ref={trackRef} className="clip-stack-track" aria-label="공간 시퀀스">
       <div className="clip-stack-sticky">
-        <ul className="m4-bg">
-          {images.map((src, idx) => {
+        <ul className="clip-stack-list">
+          {slides.map((slide, idx) => {
             if (idx === 0) {
               return (
                 <li
-                  key={src}
-                  className="bg"
+                  key={slide.title}
+                  className="clip-stack-layer"
                   style={{
                     zIndex: 1,
-                    backgroundImage: `url(${src})`,
+                    backgroundImage: `url(${slide.image})`,
                   }}
                 />
               );
@@ -62,28 +58,38 @@ export default function ClipStackSection() {
               1
             );
             const topInset = ((1 - localP) * 100).toFixed(2);
-            const scale = (1 - localP * 0.14).toFixed(3);
-            const brightness = (0.65 + localP * 0.35).toFixed(2);
+            const scale = (1.06 - localP * 0.06).toFixed(3);
 
             return (
               <li
-                key={src}
-                className="bg"
+                key={slide.title}
+                className="clip-stack-layer"
                 style={{
                   zIndex: idx + 1,
-                  backgroundImage: `url(${src})`,
+                  backgroundImage: `url(${slide.image})`,
                   clipPath: `inset(${topInset}% 0% 0% 0%)`,
                   transform: `scale(${scale})`,
-                  filter: `brightness(${brightness})`,
                 }}
               />
             );
           })}
         </ul>
-        <div className="m4-indicator">
-          <span>{String(activeIndex).padStart(2, "0")}</span>
-          <span>/</span>
-          <span>{String(images.length).padStart(2, "0")}</span>
+
+        <div className="clip-stack-scrim" aria-hidden="true" />
+
+        <div className="clip-stack-hud">
+          <div className="clip-stack-caption">
+            <span className="en-kicker" style={{ color: "#d7b79e" }}>
+              {siteContent.clipStack.kicker}
+            </span>
+            <h3>{activeSlide.title}</h3>
+            <p>{activeSlide.caption}</p>
+          </div>
+          <div className="clip-stack-counter">
+            <span>{String(activeIdx + 1).padStart(2, "0")}</span>
+            <span>/</span>
+            <span>{String(slides.length).padStart(2, "0")}</span>
+          </div>
         </div>
       </div>
     </section>

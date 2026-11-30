@@ -1,58 +1,78 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { siteContent } from "@/data/siteContent";
 
 export default function HeroSection() {
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [isMobile, setIsMobile] = useState(false);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const slides = siteContent.heroSlides;
+  const current = slides[activeIdx];
 
   useEffect(() => {
-    const onScrollOrResize = () => {
-      const mobile = window.innerWidth <= 768;
-      setIsMobile(mobile);
-      const vh = window.innerHeight || 900;
-      const ratio = Math.min(Math.max(window.scrollY / vh, 0), 1);
-      setScrollProgress(ratio);
-    };
-    onScrollOrResize();
-    window.addEventListener("scroll", onScrollOrResize, { passive: true });
-    window.addEventListener("resize", onScrollOrResize, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScrollOrResize);
-      window.removeEventListener("resize", onScrollOrResize);
-    };
-  }, []);
-
-  const videoScale = isMobile ? 1 : 0.87 - scrollProgress * 0.22;
-  const titleOffset = -scrollProgress * 60;
+    const timer = window.setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % slides.length);
+    }, 7000);
+    return () => window.clearInterval(timer);
+  }, [slides.length]);
 
   return (
-    <section id="M1" data-header="light">
-      <div className="vid-container">
-        <video
-          src={siteContent.hero.videoSrc}
-          poster={siteContent.hero.posterSrc}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          style={{
-            transform: `scale(${videoScale.toFixed(3)})`,
-          }}
-        />
+    <section className="hero-section" aria-label="대표 프로젝트 쇼케이스">
+      <div className="hero-media-layer">
+        {current.video ? (
+          <video
+            key={current.id}
+            src={current.video}
+            poster={current.image}
+            autoPlay
+            muted
+            loop
+            playsInline
+          />
+        ) : (
+          <img key={current.id} src={current.image} alt={current.meta} />
+        )}
       </div>
-      <div
-        className="main-title"
-        style={{
-          transform: `translateY(${titleOffset.toFixed(1)}px)`,
-        }}
-      >
-        <span className="hero-badge">{siteContent.hero.badge}</span>
-        <h2>{siteContent.hero.headline}</h2>
+
+      <div className="hero-scrim" aria-hidden="true" />
+
+      <div className="hero-content">
+        <div className="hero-top-meta">
+          <span className="hero-kicker">
+            FEATURED PROJECT · {current.indexLabel}
+          </span>
+          <div className="hero-controls" role="tablist" aria-label="히어로 슬라이드 선택">
+            {slides.map((slide, idx) => (
+              <button
+                key={slide.id}
+                type="button"
+                role="tab"
+                aria-selected={idx === activeIdx}
+                className={`hero-dot-btn${idx === activeIdx ? " is-active" : ""}`}
+                onClick={() => setActiveIdx(idx)}
+              >
+                {String(idx + 1).padStart(2, "0")}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="hero-bottom-row">
+          <h1 className="hero-headline">{current.titleKo}</h1>
+
+          <div className="hero-right">
+            <p className="hero-project-meta">{current.meta}</p>
+            <div className="hero-cta-group">
+              <Link href={`/projects/${current.projectSlug}`} className="btn-light">
+                프로젝트 보기 →
+              </Link>
+              <Link href="/inquiry" className="btn-ghost-light">
+                견적 의뢰하기
+              </Link>
+            </div>
+          </div>
+        </div>
       </div>
-      <div className="line" aria-hidden="true" />
     </section>
   );
 }
