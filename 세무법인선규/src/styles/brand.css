@@ -2057,3 +2057,252 @@ svg {
     padding: 0 14px 18px 28px;
   }
 }
+
+/* =========================================
+   Subpage Hero, Breadcrumb & Sticky Sidebar Widget
+   ========================================= */
+.subpage-hero {
+  background: var(--navy);
+  color: #ffffff;
+  padding: 56px 0 48px;
+  border-bottom: 3px solid var(--brass);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.breadcrumb a:hover {
+  color: #ffffff;
+}
+
+.subpage-kicker {
+  margin-top: 16px;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--brass);
+}
+
+.subpage-title {
+  margin-top: 8px;
+  font-size: clamp(1.9rem, 3vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.subpage-desc {
+  margin-top: 12px;
+  max-width: 720px;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.subnav-strip {
+  background: var(--bg-slate);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.subnav-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.subnav-links {
+  display: flex;
+  gap: 24px;
+  min-width: max-content;
+}
+
+.subnav-link {
+  display: inline-block;
+  padding: 15px 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.subnav-link:hover,
+.subnav-link.active {
+  color: var(--navy);
+  border-bottom-color: var(--navy);
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 48px;
+  align-items: start;
+}
+
+.detail-main-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--navy);
+  margin-bottom: 32px;
+}
+
+.detail-main-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-block {
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+
+.detail-block:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.detail-block h2 {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.detail-block p {
+  font-size: 15.5px;
+  color: var(--ink-sub);
+  line-height: 1.75;
+}
+
+.sticky-widget {
+  position: sticky;
+  top: 128px;
+  background: var(--bg-white);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--brass);
+  border-radius: 6px;
+  padding: 26px 24px;
+}
+
+.sticky-widget-kicker {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--brass);
+}
+
+.sticky-widget h3 {
+  margin-top: 6px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.35;
+}
+
+.sticky-widget p {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--ink-sub);
+  line-height: 1.6;
+}
+
+.sticky-widget-list {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.sticky-widget-cta {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 46px;
+  border-radius: 4px;
+  background: var(--navy);
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 700;
+  transition: background-color 0.2s ease;
+}
+
+.sticky-widget-cta:hover {
+  background: var(--steel);
+}
+
+.sticky-widget-tel {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 42px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* Home Conversion Banner */
+.cta-banner {
+  background: var(--navy);
+  color: #ffffff;
+  border-radius: 6px;
+  padding: 48px 52px;
+  border-left: 4px solid var(--brass);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.cta-banner h2 {
+  font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.35;
+}
+
+.cta-banner p {
+  margin-top: 8px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.cta-banner-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media screen and (max-width: 1024px) {
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sticky-widget {
+    position: static;
+  }
+
+  .cta-banner {
+    padding: 32px 24px;
+  }
+}

@@ -134,38 +134,38 @@ export const SITE_CONTENT = {
   },
 
   navItems: [
-    { label: "법인소개", href: "#firm" },
+    { label: "법인소개", href: "/firm" },
     {
       label: "세무서비스",
-      href: "#services",
+      href: "/services/bookkeeping",
       megaSummary: {
         kicker: "TAX ADVISORY SERVICES",
         title: "파트너 세무사 직접 검수 세무서비스",
         desc: "월별 기장부터 정기 신고, 재산제세, 경정청구, 세무조사 대응까지 전 과정을 1:1 전담합니다.",
         ctaLabel: "맞춤 절세 상담 신청",
-        ctaHref: "#consult",
+        ctaHref: "/consult",
         bannerTitle: "법인 전환 · 경정청구 체크리스트",
         bannerDesc: "최근 5년 누락 세액공제 및 성실신고 대응 여부를 무료 1차 진단해 드립니다.",
         columns: [
           {
             heading: "정기 기장 · 신고",
             items: [
-              { label: "법인 · 개인 세무기장", desc: "월별 장부관리·분기 가결산·4대보험", href: "#services", tabIndex: 0 },
-              { label: "법인세 · 종합소득세 신고", desc: "세무조정 및 조세특례 감면 검토", href: "#services", tabIndex: 1 },
+              { label: "법인 · 개인 세무기장", desc: "월별 장부관리·분기 가결산·4대보험", href: "/services/bookkeeping" },
+              { label: "법인세 · 종합소득세 신고", desc: "세무조정 및 조세특례 감면 검토", href: "/services/tax-filing" },
             ],
           },
           {
             heading: "재산제세 · 환급",
             items: [
-              { label: "상속 · 증여 · 양도세", desc: "매도 전 시뮬레이션·사전 증여 플랜", href: "#services", tabIndex: 2 },
-              { label: "경정청구 · 세액공제 환급", desc: "5년 과납 세금 및 사후관리 검증", href: "#services", tabIndex: 3 },
+              { label: "상속 · 증여 · 양도세", desc: "매도 전 시뮬레이션·사전 증여 플랜", href: "/services/wealth-tax" },
+              { label: "경정청구 · 세액공제 환급", desc: "5년 과납 세금 및 사후관리 검증", href: "/services/tax-refund" },
             ],
           },
           {
             heading: "리스크 방어",
             items: [
-              { label: "세무조사 대응 · 조세불복", desc: "조사 입회·소명서·과세전적부심사", href: "#services", tabIndex: 4 },
-              { label: "투명 수임료 기준표", desc: "매출 구간별 기장·신고 보수 기준", href: "#pricing" },
+              { label: "세무조사 대응 · 조세불복", desc: "조사 입회·소명서·과세전적부심사", href: "/services/tax-audit" },
+              { label: "투명 수임료 기준표", desc: "매출 구간별 기장·신고 보수 기준", href: "/pricing" },
             ],
           },
         ],
@@ -173,42 +173,42 @@ export const SITE_CONTENT = {
     },
     {
       label: "업종별 특화",
-      href: "#services",
+      href: "/industries/startup",
       megaSummary: {
         kicker: "INDUSTRY SPECIALIZATION",
         title: "업종·성장 단계별 전담 매칭",
         desc: "업종마다 다른 증빙 구조와 세액공제 요건을 실무 경험이 풍부한 전담 세무사가 설계합니다.",
         ctaLabel: "업종별 진단 요청",
-        ctaHref: "#consult",
+        ctaHref: "/consult",
         bannerTitle: "성장 단계별 세무 로드맵",
         bannerDesc: "초기 스타트업 R&D 공제부터 병·의원 성실신고, 커머스 매출 대사까지 맞춤 지원합니다.",
         columns: [
           {
             heading: "혁신 · 커머스",
             items: [
-              { label: "스타트업 · IT · 벤처", desc: "R&D·통합고용세액공제·투자재무", href: "#services", tabIndex: 5 },
-              { label: "온라인 커머스 · 플랫폼", desc: "오픈마켓 총매출 대사·부가세 정산", href: "#services", tabIndex: 6 },
+              { label: "스타트업 · IT · 벤처", desc: "R&D·통합고용세액공제·투자재무", href: "/industries/startup" },
+              { label: "온라인 커머스 · 플랫폼", desc: "오픈마켓 총매출 대사·부가세 정산", href: "/industries/ecommerce" },
             ],
           },
           {
             heading: "전문직 · 전통산업",
             items: [
-              { label: "병·의원 · 전문직", desc: "면세·과세 안분·성실신고확인 대응", href: "#services", tabIndex: 7 },
-              { label: "건설 · 제조 · 도소매", desc: "기성고·원가율·외주 인건비 관리", href: "#services", tabIndex: 8 },
+              { label: "병·의원 · 전문직", desc: "면세·과세 안분·성실신고확인 대응", href: "/industries/medical" },
+              { label: "건설 · 제조 · 도소매", desc: "기성고·원가율·외주 인건비 관리", href: "/industries/manufacturing" },
             ],
           },
           {
             heading: "인사이트 · FAQ",
             items: [
-              { label: "세법 브리핑 · 칼럼", desc: "개정 세법 및 실무 절세 사례", href: "#insights" },
-              { label: "자주 묻는 질문 (FAQ)", desc: "세무사 변경·기장료 핵심 Q&A", href: "#faq" },
+              { label: "세법 브리핑 · 칼럼", desc: "개정 세법 및 실무 절세 사례", href: "/insights" },
+              { label: "자주 묻는 질문 (FAQ)", desc: "세무사 변경·기장료 핵심 Q&A", href: "/insights#faq" },
             ],
           },
         ],
       },
     },
-    { label: "세무인사이트", href: "#insights" },
-    { label: "수임료·상담", href: "#pricing" },
+    { label: "세무인사이트", href: "/insights" },
+    { label: "수임료·상담", href: "/pricing" },
   ] as NavItem[],
 
   hero: {

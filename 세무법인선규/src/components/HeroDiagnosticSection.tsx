@@ -1,17 +1,24 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { SITE_CONTENT } from "@/data/siteContent";
 
-interface HeroDiagnosticSectionProps {
-  onApplyPreset: (clientType: string, services: string[]) => void;
-}
-
-export default function HeroDiagnosticSection({ onApplyPreset }: HeroDiagnosticSectionProps) {
+export default function HeroDiagnosticSection() {
+  const router = useRouter();
   const [activeTabId, setActiveTabId] = useState(SITE_CONTENT.hero.diagnosticTabs[0].id);
   const currentTab =
     SITE_CONTENT.hero.diagnosticTabs.find((t) => t.id === activeTabId) ??
     SITE_CONTENT.hero.diagnosticTabs[0];
+
+  const handleGoConsult = () => {
+    const query = new URLSearchParams({
+      type: currentTab.clientTypeValue,
+      service: currentTab.defaultServices[0] ?? "월 세무기장",
+    }).toString();
+    router.push(`/consult?${query}`);
+  };
 
   return (
     <section id="top" className="hero-section" aria-label="세무법인 선규 메인 히어로">
@@ -28,12 +35,12 @@ export default function HeroDiagnosticSection({ onApplyPreset }: HeroDiagnosticS
           <h1 className="hero-title">{SITE_CONTENT.brand.sloganKr}</h1>
           <p className="hero-sub">{SITE_CONTENT.brand.subSlogan}</p>
           <div className="hero-cta-row">
-            <a href="#consult" className="btn-primary">
+            <Link href="/consult" className="btn-primary">
               {SITE_CONTENT.hero.primaryCta} →
-            </a>
-            <a href="#pricing" className="btn-outline-light">
+            </Link>
+            <Link href="/pricing" className="btn-outline-light">
               {SITE_CONTENT.hero.secondaryCta}
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -69,7 +76,7 @@ export default function HeroDiagnosticSection({ onApplyPreset }: HeroDiagnosticS
             <button
               type="button"
               className="diag-submit-btn"
-              onClick={() => onApplyPreset(currentTab.clientTypeValue, currentTab.defaultServices)}
+              onClick={handleGoConsult}
             >
               {currentTab.ctaLabel} →
             </button>

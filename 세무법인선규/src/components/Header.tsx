@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { SITE_CONTENT } from "@/data/siteContent";
 
-interface HeaderProps {
-  onSelectServiceTab: (tabIndex: number) => void;
-}
-
-export default function Header({ onSelectServiceTab }: HeaderProps) {
+export default function Header() {
+  const pathname = usePathname();
   const [openMega, setOpenMega] = useState<string | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [openMobileGroup, setOpenMobileGroup] = useState<string | null>("세무서비스");
@@ -16,12 +15,16 @@ export default function Header({ onSelectServiceTab }: HeaderProps) {
     (item) => item.label === openMega && item.megaSummary
   );
 
+  const isNavActive = (href: string, label: string) => {
+    if (label === "세무서비스") return pathname.startsWith("/services");
+    if (label === "업종별 특화") return pathname.startsWith("/industries");
+    if (label === "수임료·상담") return pathname.startsWith("/pricing") || pathname.startsWith("/consult");
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
   return (
     <>
-      <header
-        className="site-header"
-        onMouseLeave={() => setOpenMega(null)}
-      >
+      <header className="site-header" onMouseLeave={() => setOpenMega(null)}>
         <div className="utility-bar">
           <div className="container utility-inner">
             <p className="utility-ticker">
@@ -29,8 +32,8 @@ export default function Header({ onSelectServiceTab }: HeaderProps) {
               <span>{SITE_CONTENT.brand.utilityTicker}</span>
             </p>
             <div className="utility-links">
-              <a href="#insights">세무 캘린더</a>
-              <a href="#faq">자주 묻는 질문</a>
+              <Link href="/insights#calendar">세무 캘린더</Link>
+              <Link href="/insights#faq">자주 묻는 질문</Link>
               <a href={`tel:${SITE_CONTENT.brand.phone}`} className="utility-phone num-tabular">
                 대표상담 {SITE_CONTENT.brand.phone}
               </a>
@@ -40,7 +43,7 @@ export default function Header({ onSelectServiceTab }: HeaderProps) {
 
         <div className="nav-bar">
           <div className="container nav-inner">
-            <a href="#top" className="brand-logo" aria-label={SITE_CONTENT.brand.nameKr}>
+            <Link href="/" className="brand-logo" aria-label={SITE_CONTENT.brand.nameKr}>
               <span className="brand-mark" aria-hidden="true">
                 <svg viewBox="0 0 64 64" width="22" height="22" fill="none">
                   <rect x="6" y="6" width="52" height="52" stroke="#A8894D" strokeWidth="4" />
@@ -51,32 +54,35 @@ export default function Header({ onSelectServiceTab }: HeaderProps) {
                 <span className="brand-en">{SITE_CONTENT.brand.nameEn}</span>
                 <span className="brand-kr">{SITE_CONTENT.brand.nameKr}</span>
               </span>
-            </a>
+            </Link>
 
             <nav aria-label="주 메뉴">
               <ul className="gnb-list">
-                {SITE_CONTENT.navItems.map((item) => (
-                  <li
-                    key={item.label}
-                    className="gnb-item"
-                    onMouseEnter={() => setOpenMega(item.megaSummary ? item.label : null)}
-                  >
-                    <a
-                      href={item.href}
-                      className={`gnb-link${openMega === item.label ? " active" : ""}`}
-                      onClick={() => setOpenMega(null)}
+                {SITE_CONTENT.navItems.map((item) => {
+                  const active = openMega === item.label || isNavActive(item.href, item.label);
+                  return (
+                    <li
+                      key={item.label}
+                      className="gnb-item"
+                      onMouseEnter={() => setOpenMega(item.megaSummary ? item.label : null)}
                     >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
+                      <Link
+                        href={item.href}
+                        className={`gnb-link${active ? " active" : ""}`}
+                        onClick={() => setOpenMega(null)}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </nav>
 
             <div className="nav-cta-group">
-              <a href="#consult" className="nav-cta-btn">
+              <Link href="/consult" className="nav-cta-btn">
                 무료 절세진단
-              </a>
+              </Link>
             </div>
 
             <div className="mobile-actions">
@@ -103,13 +109,13 @@ export default function Header({ onSelectServiceTab }: HeaderProps) {
                   <p className="mega-kicker">{activeMegaItem.megaSummary.kicker}</p>
                   <h3>{activeMegaItem.megaSummary.title}</h3>
                   <p>{activeMegaItem.megaSummary.desc}</p>
-                  <a
+                  <Link
                     href={activeMegaItem.megaSummary.ctaHref}
                     className="mega-cta"
                     onClick={() => setOpenMega(null)}
                   >
                     {activeMegaItem.megaSummary.ctaLabel} →
-                  </a>
+                  </Link>
                 </div>
 
                 <div className="mega-cols-wrap">
@@ -119,20 +125,15 @@ export default function Header({ onSelectServiceTab }: HeaderProps) {
                         <p className="mega-col-title">{col.heading}</p>
                         <div className="mega-col-list">
                           {col.items.map((sub) => (
-                            <a
+                            <Link
                               key={sub.label}
                               href={sub.href}
                               className="mega-col-link"
-                              onClick={() => {
-                                if (typeof sub.tabIndex === "number") {
-                                  onSelectServiceTab(sub.tabIndex);
-                                }
-                                setOpenMega(null);
-                              }}
+                              onClick={() => setOpenMega(null)}
                             >
                               <strong>{sub.label}</strong>
                               <span>{sub.desc}</span>
-                            </a>
+                            </Link>
                           ))}
                         </div>
                       </div>
@@ -144,13 +145,13 @@ export default function Header({ onSelectServiceTab }: HeaderProps) {
                       <strong>{activeMegaItem.megaSummary.bannerTitle}</strong>
                       <p>{activeMegaItem.megaSummary.bannerDesc}</p>
                     </div>
-                    <a
-                      href="#consult"
+                    <Link
+                      href="/consult"
                       className="nav-cta-btn"
                       onClick={() => setOpenMega(null)}
                     >
                       진단 신청
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -195,34 +196,38 @@ export default function Header({ onSelectServiceTab }: HeaderProps) {
                       {isOpen && item.megaSummary && (
                         <div className="mobile-drawer-sub">
                           {item.megaSummary.columns.flatMap((c) => c.items).map((sub) => (
-                            <a
+                            <Link
                               key={sub.label}
                               href={sub.href}
-                              onClick={() => {
-                                if (typeof sub.tabIndex === "number") {
-                                  onSelectServiceTab(sub.tabIndex);
-                                }
-                                setDrawerOpen(false);
-                              }}
+                              onClick={() => setDrawerOpen(false)}
                             >
                               {sub.label}
-                            </a>
+                            </Link>
                           ))}
                         </div>
                       )}
                     </>
                   ) : (
-                    <a
+                    <Link
                       href={item.href}
                       className="mobile-drawer-btn"
                       onClick={() => setDrawerOpen(false)}
                     >
                       {item.label}
-                    </a>
+                    </Link>
                   )}
                 </div>
               );
             })}
+            <div className="mobile-drawer-row">
+              <Link
+                href="/consult"
+                className="mobile-drawer-btn"
+                onClick={() => setDrawerOpen(false)}
+              >
+                맞춤 세무 상담 신청
+              </Link>
+            </div>
           </div>
         </div>
       )}

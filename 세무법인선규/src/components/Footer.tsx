@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SITE_CONTENT } from "@/data/siteContent";
 
 interface FooterProps {
@@ -32,9 +33,10 @@ export default function Footer({ onOpenPrivacy }: FooterProps) {
               <button type="button" onClick={onOpenPrivacy}>
                 개인정보처리방침
               </button>
-              <a href="#pricing">수임료 기준표</a>
-              <a href="#faq">FAQ</a>
-              <a href="#consult">상담 신청</a>
+              <Link href="/firm">법인소개</Link>
+              <Link href="/pricing">수임료 기준표</Link>
+              <Link href="/insights#faq">FAQ</Link>
+              <Link href="/consult">상담 신청</Link>
             </div>
           </div>
 
@@ -47,7 +49,7 @@ export default function Footer({ onOpenPrivacy }: FooterProps) {
       </footer>
 
       <div className="mobile-sticky-cta">
-        <a href="#consult">사업자 맞춤 세무 상담 신청하기</a>
+        <Link href="/consult">사업자 맞춤 세무 상담 신청하기</Link>
       </div>
     </>
   );

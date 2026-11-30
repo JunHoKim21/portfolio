@@ -2,27 +2,26 @@
 
 import { useState } from "react";
 import { SITE_CONTENT, type InsightArticle } from "@/data/siteContent";
+import SubpageHero from "@/components/SubpageHero";
 
-interface InsightsAndPricingSectionProps {
-  onApplyPreset: (clientType: string, services: string[]) => void;
-}
-
-export default function InsightsAndPricingSection({
-  onApplyPreset,
-}: InsightsAndPricingSectionProps) {
+export default function InsightsPage() {
   const [selectedArticle, setSelectedArticle] = useState<InsightArticle | null>(null);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
   return (
     <>
-      <section id="insights" className="section-pad section-slate" aria-label="최신 세법 브리핑 및 세무 일정">
+      <SubpageHero
+        kicker="TAX INSIGHTS · CALENDAR · FAQ"
+        title="세법 브리핑 · 월별 세무 캘린더 · FAQ"
+        description="개정 세법 실무 쟁점과 주요 신고·납부 일정, 자주 묻는 질문을 한곳에서 확인하세요."
+        crumbs={[{ label: "세무인사이트" }]}
+      />
+
+      <section id="calendar" className="section-pad section-slate">
         <div className="container">
           <div className="sec-head">
-            <p className="sec-kicker">{SITE_CONTENT.insights.kicker}</p>
-            <h2 className="sec-title">{SITE_CONTENT.insights.title}</h2>
-            <p className="sec-sub">
-              개정 세법과 실무 절세 쟁점을 선규 파트너 세무사의 시각으로 정리했습니다.
-            </p>
+            <p className="sec-kicker">ARTICLES & SCHEDULE</p>
+            <h2 className="sec-title">최신 세법 브리핑 & 이달의 세무 일정</h2>
           </div>
 
           <div className="insights-split">
@@ -66,97 +65,7 @@ export default function InsightsAndPricingSection({
         </div>
       </section>
 
-      <section id="pricing" className="section-pad section-white" aria-label="투명 수임료 기준표">
-        <div className="container">
-          <div className="sec-head">
-            <p className="sec-kicker">{SITE_CONTENT.pricing.kicker}</p>
-            <h2 className="sec-title">{SITE_CONTENT.pricing.title}</h2>
-            <p className="sec-sub">
-              지금 내고 있는 세금과 기장료, 적정한지 무료로 점검해 드립니다.
-            </p>
-          </div>
-
-          <div className="pricing-stack">
-            <div className="pricing-block">
-              <h3>A. 월 세무기장 수임료 기준</h3>
-              <div className="table-scroll">
-                <table className="fee-table">
-                  <thead>
-                    <tr>
-                      <th>구분</th>
-                      <th>연 매출 구간</th>
-                      <th>월 기장료 (VAT 별도)</th>
-                      <th>주요 포함 서비스</th>
-                      <th>상담 연결</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {SITE_CONTENT.pricing.bookkeepingRows.map((row) => (
-                      <tr key={`${row.category}-${row.revenue}`}>
-                        <td><strong>{row.category}</strong></td>
-                        <td className="num-tabular">{row.revenue}</td>
-                        <td className="fee-price">{row.fee}</td>
-                        <td>{row.includes}</td>
-                        <td>
-                          <button
-                            type="button"
-                            className="fee-action-btn"
-                            onClick={() => onApplyPreset(row.clientTypeValue, [row.defaultService])}
-                          >
-                            견적 문의
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div className="pricing-block">
-              <h3>B. 재산제세 · 경정청구 컨설팅 기준</h3>
-              <div className="table-scroll">
-                <table className="fee-table">
-                  <thead>
-                    <tr>
-                      <th>업무 구분</th>
-                      <th>기준 보수</th>
-                      <th>비고</th>
-                      <th>상담 연결</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {SITE_CONTENT.pricing.wealthRows.map((row) => (
-                      <tr key={row.task}>
-                        <td><strong>{row.task}</strong></td>
-                        <td className="fee-price">{row.fee}</td>
-                        <td>{row.note}</td>
-                        <td>
-                          <button
-                            type="button"
-                            className="fee-action-btn"
-                            onClick={() =>
-                              onApplyPreset(
-                                row.defaultService === "상속·증여·양도" ? "개인(상속·증여·양도)" : "법인사업자",
-                                [row.defaultService]
-                              )
-                            }
-                          >
-                            상담 신청
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="pricing-note">* {SITE_CONTENT.pricing.note}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="faq" className="section-pad section-slate" aria-label="자주 묻는 질문">
+      <section id="faq" className="section-pad section-white" aria-label="자주 묻는 질문">
         <div className="container">
           <div className="sec-head">
             <p className="sec-kicker">FREQUENTLY ASKED QUESTIONS</p>
