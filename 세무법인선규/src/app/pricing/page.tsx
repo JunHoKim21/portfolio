@@ -16,6 +16,7 @@ export default function PricingPage() {
         title="투명 수임료 기준표"
         description="지금 내고 있는 세금과 기장료, 적정한지 무료로 점검해 드립니다. 매출 구간과 업무 범위에 따른 명확한 기준 보수를 안내합니다."
         crumbs={[{ label: "수임료·상담" }]}
+        bgImage="/media/tax-office-01.png"
       />
 
       <section className="section-pad section-white">
@@ -98,6 +99,9 @@ export default function PricingPage() {
           </div>
 
           <div className="cta-banner" style={{ marginTop: "56px" }}>
+            <div className="cta-banner-bg" aria-hidden="true">
+              <img src="/media/tax-lobby-01.png" alt="" />
+            </div>
             <div>
               <h2>우리 회사에 딱 맞는 예상 기장료와 절세 여지를 확인해 보세요.</h2>
               <p>사업자 유형과 매출 구간만 선택하시면 파트너 세무사가 맞춤 견적과 점검 항목을 안내합니다.</p>

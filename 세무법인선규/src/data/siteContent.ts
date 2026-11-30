@@ -41,6 +41,7 @@ export interface SolutionTrack {
   title: string;
   summary: string;
   points: string[];
+  image: string;
   clientTypeValue: string;
   defaultServices: string[];
 }
@@ -278,6 +279,7 @@ export const SITE_CONTENT = {
       title: "누락 없는 매출 대사와 합리적 법인전환",
       summary: "부가세·종소세 정기 관리, 성실신고확인 사전 대비, 세 부담 절감형 법인전환 시점을 정밀 진단합니다.",
       points: ["플랫폼·PG 수수료 차감 전 총매출 검증", "성실신고 진입 전 경비·소득 분산 전략", "기장 vs 신고대행 유불리 투명 안내"],
+      image: "/media/tax-insight-04.png",
       clientTypeValue: "개인사업자",
       defaultServices: ["월 세무기장"],
     },
@@ -287,6 +289,7 @@ export const SITE_CONTENT = {
       title: "분기 가결산과 세액공제 극대화",
       summary: "월간 손익 리포트, 통합고용·R&D 세액공제 사후관리, 가지급금 정비와 세무조사 사전 방어를 제공합니다.",
       points: ["분기별 예상 법인세·부가세 사전 브리핑", "R&D·고용증대 세액공제 및 추징 리스크 검토", "병·의원 면세·과세 안분 및 장비 감가상각"],
+      image: "/media/tax-office-01.png",
       clientTypeValue: "법인사업자",
       defaultServices: ["월 세무기장", "법인세·종소세 신고"],
     },
@@ -296,6 +299,7 @@ export const SITE_CONTENT = {
       title: "사전 시뮬레이션 기반 재산제세 설계",
       summary: "10년 합산 과세 기준 단계적 증여 플랜, 다주택 양도 순서 시뮬레이션, 상속세 재원 및 소명을 지원합니다.",
       points: ["계약 체결 전 양도세·부담부증여 비교 분석", "감정평가 활용 및 사전증여 합산 검증", "자금출처 조사 및 상속세 신고 원스톱 대응"],
+      image: "/media/tax-insight-03.png",
       clientTypeValue: "개인(상속·증여·양도)",
       defaultServices: ["상속·증여·양도"],
     },
@@ -388,7 +392,7 @@ export const SITE_CONTENT = {
           "조사 종결 이후 재발 방지용 내부 증빙·회계 프로세스 정비",
         ],
         tags: ["세무조사 입회", "자금출처 소명", "과세전적부심사", "조세심판청구"],
-        image: "/media/tax-office-02.png",
+        image: "/media/tax-audit-01.png",
         serviceChip: "세무조사 대응",
       },
       {
@@ -439,7 +443,7 @@ export const SITE_CONTENT = {
           "공동개원 손익 배분 및 MSO·네트워크 구조 세무 검토",
         ],
         tags: ["면세·과세 안분", "의료장비 상각", "성실신고확인", "개원 세무"],
-        image: "/media/tax-office-01.png",
+        image: "/media/tax-medical-01.png",
         serviceChip: "월 세무기장",
       },
       {
@@ -456,7 +460,7 @@ export const SITE_CONTENT = {
           "건설업 실질자본금(기업진단) 대비 연말 재무비율 사전 관리",
         ],
         tags: ["기성고 매출", "외주·일용직 증빙", "재고·원가율", "실질자본금 관리"],
-        image: "/media/tax-office-02.png",
+        image: "/media/tax-industry-01.png",
         serviceChip: "월 세무기장",
       },
     ] as ServiceTabItem[],
@@ -466,7 +470,8 @@ export const SITE_CONTENT = {
     kicker: "SEONGYU 3 STANDARDS",
     title: "세무법인 선규 3대 자문 원칙",
     officeImages: [
-      { src: "/media/tax-office-01.png", caption: "서초 본점 임원 회의실 · 법인 결산 및 세무조사 대응 브리핑" },
+      { src: "/media/tax-lobby-01.png", caption: "서초 본점 리셉션 로비 · 교대역 0번 출구 도보 3분" },
+      { src: "/media/tax-office-01.png", caption: "임원 회의실 · 법인 결산 및 세무조사 대응 브리핑" },
       { src: "/media/tax-office-02.png", caption: "프라이빗 상담실 · 상속·증여·자산승계 1:1 심층 자문" },
     ],
     items: [

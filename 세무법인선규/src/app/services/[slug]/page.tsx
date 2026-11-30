@@ -31,6 +31,7 @@ export default async function ServiceDetailPage({
           { label: "세무서비스", href: "/services/bookkeeping" },
           { label: service.tabLabel },
         ]}
+        bgImage={service.image}
       />
 
       <nav className="subnav-strip" aria-label="세무서비스 하위 메뉴">
@@ -66,6 +67,28 @@ export default async function ServiceDetailPage({
                   <li key={b}>{b}</li>
                 ))}
               </ul>
+              <div className="process-grid">
+                <div className="process-step">
+                  <span className="process-step-num">STEP 01</span>
+                  <h3>기초 자료 스캔</h3>
+                  <p>재무제표·거래처원장·증빙을 수집해 리스크를 1차 진단합니다.</p>
+                </div>
+                <div className="process-step">
+                  <span className="process-step-num">STEP 02</span>
+                  <h3>세액공제 교차 검토</h3>
+                  <p>조세특례·감면 항목과 사후관리 요건을 정밀 검증합니다.</p>
+                </div>
+                <div className="process-step">
+                  <span className="process-step-num">STEP 03</span>
+                  <h3>예상 세액 브리핑</h3>
+                  <p>마감 전 시뮬레이션 보고로 합법적 절세 대안을 협의합니다.</p>
+                </div>
+                <div className="process-step">
+                  <span className="process-step-num">STEP 04</span>
+                  <h3>파트너 최종 검수</h3>
+                  <p>전담 파트너 세무사 이중 검수 후 안전하게 전자신고합니다.</p>
+                </div>
+              </div>
             </div>
 
             <div className="detail-block">

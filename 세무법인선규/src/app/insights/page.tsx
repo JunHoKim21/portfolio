@@ -15,6 +15,7 @@ export default function InsightsPage() {
         title="세법 브리핑 · 월별 세무 캘린더 · FAQ"
         description="개정 세법 실무 쟁점과 주요 신고·납부 일정, 자주 묻는 질문을 한곳에서 확인하세요."
         crumbs={[{ label: "세무인사이트" }]}
+        bgImage="/media/tax-insight-03.png"
       />
 
       <section id="calendar" className="section-pad section-slate">

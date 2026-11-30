@@ -2306,3 +2306,197 @@ svg {
     padding: 32px 24px;
   }
 }
+
+/* =========================================
+   Premium Photo Visual Upgrades (14-Asset Editorial Layout)
+   ========================================= */
+.subpage-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 72px 0 60px;
+}
+
+.subpage-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.subpage-hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.subpage-hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(15, 30, 54, 0.92) 0%,
+    rgba(15, 30, 54, 0.78) 55%,
+    rgba(15, 30, 54, 0.58) 100%
+  );
+}
+
+.subpage-hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* 3-Track Photo Cards */
+.track-col {
+  padding: 0;
+  overflow: hidden;
+}
+
+.track-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--navy);
+  border-bottom: 1px solid var(--line);
+}
+
+.track-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.track-col:hover .track-thumb img {
+  transform: scale(1.04);
+}
+
+.track-body {
+  padding: 28px 28px 32px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Office Architecture Showcase (1 Wide + 2 Grid) */
+.office-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.office-showcase-grid .office-figure:first-child {
+  grid-column: 1 / -1;
+}
+
+.office-figure img {
+  transition: transform 0.45s ease;
+}
+
+.office-figure:hover img {
+  transform: scale(1.03);
+}
+
+/* Article & Partner Hover Polish */
+.article-thumb img,
+.partner-photo-wrap img,
+.service-media img {
+  transition: transform 0.45s ease;
+}
+
+.article-card:hover .article-thumb img,
+.partner-card:hover .partner-photo-wrap img {
+  transform: scale(1.03);
+}
+
+/* Photo Conversion Banner */
+.cta-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 60px 56px;
+}
+
+.cta-banner-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.cta-banner-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.cta-banner-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(15, 30, 54, 0.94) 0%,
+    rgba(15, 30, 54, 0.82) 55%,
+    rgba(15, 30, 54, 0.68) 100%
+  );
+}
+
+.cta-banner > *:not(.cta-banner-bg) {
+  position: relative;
+  z-index: 2;
+}
+
+/* 4-Step Process Grid for Detail Pages */
+.process-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.process-step {
+  background: var(--bg-slate);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--brass);
+  border-radius: 4px;
+  padding: 18px 16px;
+}
+
+.process-step-num {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brass);
+  letter-spacing: 0.08em;
+}
+
+.process-step h3 {
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.process-step p {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--ink-sub);
+  line-height: 1.55;
+}
+
+@media screen and (max-width: 1024px) {
+  .process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .office-showcase-grid,
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cta-banner {
+    padding: 36px 22px;
+  }
+}

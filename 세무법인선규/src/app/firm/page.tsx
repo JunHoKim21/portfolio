@@ -16,6 +16,7 @@ export default function FirmPage() {
         title="원칙 위의 절세, 파트너 세무사가 직접 책임집니다"
         description="명확한 기준(선, 線)과 흔들리지 않는 원칙(규, 規)으로 기업의 성장과 자산의 안전한 승계를 설계하는 전문 세무법인입니다."
         crumbs={[{ label: "법인소개" }]}
+        bgImage="/media/tax-lobby-01.png"
       />
 
       <section className="section-pad section-navy" aria-label="3대 자문 원칙">
@@ -39,7 +40,7 @@ export default function FirmPage() {
               ))}
             </div>
 
-            <div className="office-gallery">
+            <div className="office-showcase-grid">
               {SITE_CONTENT.standards.officeImages.map((img) => (
                 <figure key={img.src} className="office-figure">
                   <img src={img.src} alt={img.caption} />

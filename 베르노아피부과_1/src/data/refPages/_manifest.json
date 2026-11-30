@@ -1,0 +1,16 @@
+{
+  "index": "index.json",
+  "brand/philosophy": "brand__philosophy.json",
+  "brand/space": "brand__space.json",
+  "brand/devices": "brand__devices.json",
+  "clinic/lifting": "clinic__lifting.json",
+  "clinic/pigment": "clinic__pigment.json",
+  "clinic/booster": "clinic__booster.json",
+  "clinic/acne-scar": "clinic__acne-scar.json",
+  "doctors": "doctors.json",
+  "doctors/academic": "doctors__academic.json",
+  "guide/location": "guide__location.json",
+  "guide/notice": "guide__notice.json",
+  "guide/faq": "guide__faq.json",
+  "guide/nonbenefit": "guide__nonbenefit.json"
+}

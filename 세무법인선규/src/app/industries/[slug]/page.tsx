@@ -44,6 +44,7 @@ export default async function IndustryDetailPage({
           { label: "업종별 특화", href: "/industries/startup" },
           { label: industry.tabLabel },
         ]}
+        bgImage={industry.image}
       />
 
       <nav className="subnav-strip" aria-label="업종별 특화 하위 메뉴">

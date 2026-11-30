@@ -66,6 +66,7 @@ export default function ConsultPage() {
           { label: "수임료·상담", href: "/pricing" },
           { label: "맞춤 세무 상담 신청" },
         ]}
+        bgImage="/media/tax-hero-01.png"
       />
       <Suspense fallback={<div className="section-pad container">상담 폼을 불러오는 중입니다...</div>}>
         <ConsultContent />

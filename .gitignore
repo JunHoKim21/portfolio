@@ -16,7 +16,9 @@ out/
 
 # TypeScript / Next generated
 *.tsbuildinfo
+**/*.tsbuildinfo
 next-env.d.ts
+**/next-env.d.ts
 
 # Logs & OS artifacts
 npm-debug.log*
@@ -27,5 +29,4 @@ Thumbs.db
 
 # Archives & raw staging assets
 *.zip
-인테리어/img/
-세무법인선규/img/
+**/img/

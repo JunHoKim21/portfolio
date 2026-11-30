@@ -5,11 +5,21 @@ interface SubpageHeroProps {
   title: string;
   description: string;
   crumbs: { label: string; href?: string }[];
+  bgImage?: string;
 }
 
-export default function SubpageHero({ kicker, title, description, crumbs }: SubpageHeroProps) {
+export default function SubpageHero({
+  kicker,
+  title,
+  description,
+  crumbs,
+  bgImage = "/media/tax-lobby-01.png",
+}: SubpageHeroProps) {
   return (
     <section className="subpage-hero">
+      <div className="subpage-hero-bg" aria-hidden="true">
+        <img src={bgImage} alt="" />
+      </div>
       <div className="container">
         <nav className="breadcrumb" aria-label="현재 위치">
           <Link href="/">홈</Link>

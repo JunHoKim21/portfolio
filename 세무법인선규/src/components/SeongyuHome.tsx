@@ -42,7 +42,7 @@ export default function SeongyuHome() {
         </div>
       </section>
 
-      {/* Section 3: 3-Track Solution Hub */}
+      {/* Section 3: 3-Track Photo Solution Hub */}
       <section className="section-pad section-white" aria-label="대상별 3-Track 솔루션 허브">
         <div className="container">
           <div className="sec-head">
@@ -63,18 +63,23 @@ export default function SeongyuHome() {
                   : "/services/wealth-tax";
               return (
                 <article key={track.code} className="track-col">
-                  <span className="track-code">{track.code}</span>
-                  <p className="track-target">{track.target}</p>
-                  <h3 className="track-title">{track.title}</h3>
-                  <p className="track-summary">{track.summary}</p>
-                  <ul className="track-points">
-                    {track.points.map((pt) => (
-                      <li key={pt}>{pt}</li>
-                    ))}
-                  </ul>
-                  <Link href={targetHref} className="track-link-btn">
-                    해당 트랙 상세 보기 →
-                  </Link>
+                  <div className="track-thumb">
+                    <img src={track.image} alt={track.title} />
+                  </div>
+                  <div className="track-body">
+                    <span className="track-code">{track.code}</span>
+                    <p className="track-target">{track.target}</p>
+                    <h3 className="track-title">{track.title}</h3>
+                    <p className="track-summary">{track.summary}</p>
+                    <ul className="track-points">
+                      {track.points.map((pt) => (
+                        <li key={pt}>{pt}</li>
+                      ))}
+                    </ul>
+                    <Link href={targetHref} className="track-link-btn">
+                      해당 트랙 상세 보기 →
+                    </Link>
+                  </div>
                 </article>
               );
             })}
@@ -161,7 +166,49 @@ export default function SeongyuHome() {
         </div>
       </section>
 
-      {/* Section 5: Partners Grid */}
+      {/* Section 5: Firm 3 Standards & Office Space Showcase */}
+      <section className="section-pad section-navy" aria-label="세무법인 선규 3대 자문 원칙 및 오피스">
+        <div className="container">
+          <div className="sec-head">
+            <p className="sec-kicker">{SITE_CONTENT.standards.kicker}</p>
+            <h2 className="sec-title">{SITE_CONTENT.standards.title}</h2>
+            <p className="sec-sub">
+              서초 본점의 독립된 회의실과 세법 서재에서 파트너 세무사가 모든 사건을 직접 교차 검증합니다.
+            </p>
+          </div>
+
+          <div className="standards-layout">
+            <div className="standards-list">
+              {SITE_CONTENT.standards.items.map((st) => (
+                <article key={st.num} className="standard-row">
+                  <span className="standard-num">{st.num}</span>
+                  <div>
+                    <p className="standard-en">{st.en}</p>
+                    <h3>{st.title}</h3>
+                    <p>{st.description}</p>
+                  </div>
+                </article>
+              ))}
+              <div style={{ marginTop: "28px" }}>
+                <Link href="/firm" className="btn-outline-light">
+                  법인소개 · 서초 본점 공간 더 보기 →
+                </Link>
+              </div>
+            </div>
+
+            <div className="office-showcase-grid">
+              {SITE_CONTENT.standards.officeImages.map((img) => (
+                <figure key={img.src} className="office-figure">
+                  <img src={img.src} alt={img.caption} />
+                  <figcaption>{img.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 6: Partners Grid */}
       <section className="section-pad section-white" aria-label="파트너 세무사 3인 소개">
         <div className="container">
           <div className="sec-head center">
@@ -203,7 +250,7 @@ export default function SeongyuHome() {
         </div>
       </section>
 
-      {/* Section 6: Insights + Calendar Split */}
+      {/* Section 7: Insights + Calendar Split */}
       <section className="section-pad section-slate" aria-label="최신 세법 브리핑 및 세무 일정">
         <div className="container">
           <div className="sec-head">
@@ -262,10 +309,13 @@ export default function SeongyuHome() {
         </div>
       </section>
 
-      {/* Section 7: Pricing & Consultation Conversion Banner */}
+      {/* Section 8: Photo Conversion Banner */}
       <section className="section-pad section-white" aria-label="수임료 및 무료 절세진단 안내">
         <div className="container">
           <div className="cta-banner">
+            <div className="cta-banner-bg" aria-hidden="true">
+              <img src="/media/tax-lobby-01.png" alt="" />
+            </div>
             <div>
               <h2>지금 내고 있는 세금과 기장료, 적정한지 무료로 점검해 드립니다.</h2>
               <p>

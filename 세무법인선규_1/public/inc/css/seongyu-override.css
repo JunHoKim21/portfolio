@@ -1,0 +1,737 @@
+/* Seongyu Tax Partners — Visual asset & module overrides (preserving 100% reference layout) */
+
+/* 1. Brand Logo SVG */
+.seongyu_logo_svg {
+  display: block;
+  height: 3.4rem;
+  width: auto;
+  color: #003147;
+  transition: color 0.3s ease;
+}
+.header.wh .seongyu_logo_svg,
+.header.white .seongyu_logo_svg,
+.header.type_wh .seongyu_logo_svg,
+.footer .seongyu_logo_svg,
+.site_map .seongyu_logo_svg,
+.bg_img_box .seongyu_logo_svg {
+  color: #ffffff;
+}
+.header.scroll .seongyu_logo_svg,
+.header.on .seongyu_logo_svg,
+.header.hover .seongyu_logo_svg {
+  color: #003147;
+}
+.page_wrap.main .header:not(.scroll):not(.on):not(.hover) .seongyu_logo_svg {
+  color: #ffffff;
+}
+
+/* 2. Replace original photo backgrounds with Seongyu high-res photos */
+.about_sect {
+  background: #0d406f url("/media/tax-office-02.png") no-repeat center / cover !important;
+}
+.about_sect::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 26, 48, 0.72);
+  pointer-events: none;
+}
+.about_sect > .in {
+  position: relative;
+  z-index: 2;
+}
+
+.practice_areas_page .cont_box .com_field_cont {
+  position: relative;
+  overflow: hidden;
+}
+.practice_areas_page .cont_box .com_field_cont::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 24, 44, 0.56) 0%, rgba(10, 24, 44, 0.84) 100%);
+  z-index: 1;
+  transition: background 0.3s ease;
+  pointer-events: none;
+}
+.practice_areas_page .cont_box .com_field_cont:hover::before {
+  background: linear-gradient(180deg, rgba(10, 24, 44, 0.42) 0%, rgba(10, 24, 44, 0.76) 100%);
+}
+.practice_areas_page .cont_box .com_field_cont > * {
+  position: relative;
+  z-index: 2;
+}
+.practice_areas_page .cont_box .com_field_cont .tit,
+.practice_areas_page .cont_box .com_field_cont .txt {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* Seongyu Symbol Line-Drawing Animation (Intro & Solution Section) */
+@keyframes seongyuDrawRect {
+  0% { stroke-dashoffset: 460; opacity: 0.2; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes seongyuDrawLine {
+  0% { stroke-dashoffset: 80; opacity: 0; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+.seongyu_anim_symbol .sg-rect {
+  stroke-dasharray: 460;
+  stroke-dashoffset: 460;
+  animation: seongyuDrawRect 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.seongyu_anim_symbol .sg-line-1 {
+  stroke-dasharray: 80;
+  stroke-dashoffset: 80;
+  animation: seongyuDrawLine 0.55s ease 0.45s forwards;
+}
+.seongyu_anim_symbol .sg-line-2 {
+  stroke-dasharray: 80;
+  stroke-dashoffset: 80;
+  animation: seongyuDrawLine 0.55s ease 0.72s forwards;
+}
+.seongyu_anim_symbol .sg-line-3 {
+  stroke-dasharray: 80;
+  stroke-dashoffset: 80;
+  animation: seongyuDrawLine 0.55s ease 0.98s forwards;
+}
+
+/* Insights Press List — Full-width horizontal rows (override sub.css 4-col grid) */
+.press_page .press_list_box ul {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  grid-template-columns: none !important;
+}
+.press_page .press_list_box ul > li.seongyu_insight_item {
+  width: 100% !important;
+  max-width: 100% !important;
+  flex: none !important;
+  margin: 0 !important;
+}
+.seongyu_insight_row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30rem;
+  gap: 3.6rem;
+  align-items: center;
+}
+@media (max-width: 768px) {
+  .seongyu_insight_row {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.practice_areas_page .cont_box .com_field_cont:nth-child(1) {
+  background: url("/media/tax-office-01.png") no-repeat center / cover !important;
+}
+.practice_areas_page .cont_box .com_field_cont:nth-child(2) {
+  background: url("/media/tax-office-02.png") no-repeat center / cover !important;
+}
+.practice_areas_page .cont_box .com_field_cont:nth-child(3) {
+  background: url("/media/tax-lobby-01.png") no-repeat center / cover !important;
+}
+.practice_areas_page .cont_box .com_field_cont:nth-child(4) {
+  background: url("/media/tax-insight-02.png") no-repeat center / cover !important;
+}
+.practice_areas_page .cont_box .com_field_cont:nth-child(5) {
+  background: url("/media/tax-audit-01.png") no-repeat center / cover !important;
+}
+.practice_areas_page .cont_box .com_field_cont:nth-child(6) {
+  background: url("/media/tax-insight-01.png") no-repeat center / cover !important;
+}
+.practice_areas_page .cont_box .com_field_cont:nth-child(7) {
+  background: url("/media/tax-insight-04.png") no-repeat center / cover !important;
+}
+.practice_areas_page .cont_box .com_field_cont:nth-child(8) {
+  background: url("/media/tax-medical-01.png") no-repeat center / cover !important;
+}
+.practice_areas_page .cont_box .com_field_cont:nth-child(9) {
+  background: url("/media/tax-industry-01.png") no-repeat center / cover !important;
+}
+
+.sub_about-mokheon .bg_img_box .img .img_inner {
+  background: url("/media/tax-lobby-01.png") no-repeat center / cover !important;
+}
+.about_page .bg_sect2 .cont .bg.type1 {
+  background: url("/media/tax-office-01.png") no-repeat center / cover !important;
+}
+.about_page .bg_sect2 .cont .bg.type2 {
+  background: url("/media/tax-audit-01.png") no-repeat center / cover !important;
+}
+.about_page .bg_sect2 .cont .bg.type3 {
+  background: url("/media/tax-office-02.png") no-repeat center / cover !important;
+}
+
+/* 3. Partner 3-column centered layout on main */
+.partner_sect .slide .swiper-wrapper {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 2.4rem !important;
+  transform: none !important;
+  max-width: 128rem;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+.partner_sect .slide .swiper-slide.item {
+  width: 100% !important;
+  margin-right: 0 !important;
+}
+@media (max-width: 900px) {
+  .partner_sect .slide .swiper-wrapper {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Location blue card white text & vertical layout */
+.com_load_box .txt_cont_box {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 1.6rem !important;
+  color: #ffffff !important;
+}
+.com_load_box .txt_cont_box p,
+.com_load_box .txt_cont_box strong,
+.com_load_box .txt_cont_box a {
+  color: #ffffff !important;
+}
+.com_load_box .txt_cont_box .sub_txt {
+  color: rgba(255, 255, 255, 0.82) !important;
+}
+.com_load_box .txt_cont_box .ico_cont_box {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.6rem !important;
+}
+
+/* Bottom rounded banner dark scrim for legibility */
+.load_sect .banner_box,
+.load_sect .bottom_banner,
+.load_sect .load_banner {
+  position: relative;
+  overflow: hidden;
+}
+.load_sect .banner_box::before,
+.load_sect .bottom_banner::before,
+.load_sect .load_banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 24, 44, 0.82) 0%, rgba(10, 24, 44, 0.45) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+.load_sect .banner_box .txt_box,
+.load_sect .bottom_banner .txt_box,
+.load_sect .load_banner .txt_box {
+  position: relative;
+  z-index: 2;
+  color: #ffffff !important;
+}
+.load_sect .banner_box .txt_box *,
+.load_sect .bottom_banner .txt_box *,
+.load_sect .load_banner .txt_box * {
+  color: #ffffff !important;
+}
+
+/* About bg_sect2 dark scrim for crisp white text */
+.about_page .bg_sect2 .cont {
+  position: relative;
+}
+.about_page .bg_sect2 .cont .bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 24, 44, 0.78) 0%, rgba(10, 24, 44, 0.35) 100%);
+  pointer-events: none;
+}
+
+/* 4. About metrics strip */
+.seongyu_metrics_band {
+  background: #0f1e36;
+  color: #ffffff;
+  border-radius: 1.6rem;
+  padding: 4rem 3.6rem;
+  margin: 0 auto 6rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.4rem;
+}
+.seongyu_metrics_band .metric_item strong {
+  display: block;
+  font-size: 3.6rem;
+  font-weight: 700;
+  color: #d4b475;
+  line-height: 1.2;
+  margin-bottom: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.seongyu_metrics_band .metric_item .metric_label {
+  display: block;
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+.seongyu_metrics_band .metric_item p {
+  font-size: 1.4rem;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.5;
+}
+@media (max-width: 900px) {
+  .seongyu_metrics_band {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 2.8rem 2rem;
+  }
+}
+@media (max-width: 540px) {
+  .seongyu_metrics_band {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 5. Pricing table on /cases */
+.seongyu_pricing_wrap {
+  margin-top: 8rem;
+  padding-top: 6rem;
+  border-top: 1px solid #e2e8f0;
+}
+.seongyu_pricing_wrap .section_head {
+  margin-bottom: 3rem;
+}
+.seongyu_pricing_wrap .section_head h3 {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #003147;
+  margin-bottom: 0.8rem;
+}
+.seongyu_pricing_wrap .section_head p {
+  font-size: 1.6rem;
+  color: #64748b;
+}
+.seongyu_table_box {
+  overflow-x: auto;
+  margin-bottom: 4.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.2rem;
+  background: #ffffff;
+}
+.seongyu_table_box h4 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #0f1e36;
+  padding: 2rem 2.4rem;
+  background: #f4f6f9;
+  border-bottom: 1px solid #e2e8f0;
+}
+.seongyu_table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.55rem;
+  min-width: 640px;
+}
+.seongyu_table th,
+.seongyu_table td {
+  padding: 1.6rem 2rem;
+  text-align: left;
+  border-bottom: 1px solid #eef2f6;
+}
+.seongyu_table th {
+  background: #fafbfd;
+  color: #334155;
+  font-weight: 600;
+}
+.seongyu_table td.price_cell {
+  font-weight: 700;
+  color: #003147;
+  font-variant-numeric: tabular-nums;
+}
+.seongyu_table tr:last-child td {
+  border-bottom: none;
+}
+
+/* 6. FAQ Accordion & Tax Calendar on /insights/faq */
+.seongyu_faq_list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  margin-bottom: 7rem;
+}
+.seongyu_faq_item {
+  border: 1px solid #e2e8f0;
+  border-radius: 1.2rem;
+  background: #ffffff;
+  overflow: hidden;
+}
+.seongyu_faq_q {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  padding: 2.2rem 2.6rem;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #0f1e36;
+  cursor: pointer;
+}
+.seongyu_faq_q .q_badge {
+  color: #a8894d;
+  font-weight: 700;
+  margin-right: 1rem;
+}
+.seongyu_faq_q .q_icon {
+  font-size: 2.2rem;
+  color: #003147;
+  transition: transform 0.25s ease;
+  flex-shrink: 0;
+}
+.seongyu_faq_item.open .q_icon {
+  transform: rotate(45deg);
+}
+.seongyu_faq_a {
+  display: none;
+  padding: 0 2.6rem 2.4rem 5rem;
+  font-size: 1.6rem;
+  line-height: 1.7;
+  color: #475569;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 2rem;
+}
+.seongyu_faq_item.open .seongyu_faq_a {
+  display: block;
+}
+
+.seongyu_cal_grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.6rem;
+}
+.seongyu_cal_card {
+  border: 1px solid #e2e8f0;
+  border-radius: 1.2rem;
+  padding: 2.2rem;
+  background: #f8fafc;
+}
+.seongyu_cal_card .cal_month {
+  display: inline-block;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: #003147;
+  padding: 0.4rem 1.1rem;
+  border-radius: 999px;
+  margin-bottom: 1.2rem;
+}
+.seongyu_cal_card h4 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #0f1e36;
+  margin-bottom: 0.6rem;
+}
+.seongyu_cal_card p {
+  font-size: 1.45rem;
+  color: #475569;
+  line-height: 1.55;
+}
+@media (max-width: 900px) {
+  .seongyu_cal_grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 540px) {
+  .seongyu_cal_grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 7. Service Detail Clean Cards */
+.seongyu_detail_hero {
+  position: relative;
+  border-radius: 1.6rem;
+  overflow: hidden;
+  min-height: 36rem;
+  display: flex;
+  align-items: flex-end;
+  padding: 4.8rem;
+  margin-bottom: 6rem;
+  background-size: cover;
+  background-position: center;
+}
+.seongyu_detail_hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 30, 54, 0.25) 0%, rgba(15, 30, 54, 0.86) 100%);
+}
+.seongyu_detail_hero .hero_inner {
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+  max-width: 76rem;
+}
+.seongyu_detail_hero .hero_kicker {
+  display: inline-block;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #d4b475;
+  margin-bottom: 1.2rem;
+}
+.seongyu_detail_hero h2 {
+  font-size: 3.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 1.4rem;
+}
+.seongyu_detail_hero p {
+  font-size: 1.75rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.seongyu_scope_grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.4rem;
+  margin-bottom: 6rem;
+}
+.seongyu_scope_card {
+  border: 1px solid #e2e8f0;
+  border-radius: 1.4rem;
+  padding: 3.2rem;
+  background: #ffffff;
+}
+.seongyu_scope_card .num {
+  display: inline-block;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #a8894d;
+  margin-bottom: 1rem;
+}
+.seongyu_scope_card h3 {
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: #003147;
+  margin-bottom: 1rem;
+}
+.seongyu_scope_card p {
+  font-size: 1.6rem;
+  line-height: 1.65;
+  color: #475569;
+}
+@media (max-width: 768px) {
+  .seongyu_scope_grid {
+    grid-template-columns: 1fr;
+  }
+  .seongyu_detail_hero {
+    padding: 3rem 2.2rem;
+    min-height: 28rem;
+  }
+  .seongyu_detail_hero h2 {
+    font-size: 2.6rem;
+  }
+}
+
+/* 8. Inquiry Form & Toast */
+.seongyu_form_card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.6rem;
+  padding: 4.4rem;
+  margin-top: 5rem;
+}
+.seongyu_form_grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.4rem;
+}
+.seongyu_form_field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.seongyu_form_field.full {
+  grid-column: 1 / -1;
+}
+.seongyu_form_field label {
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: #0f1e36;
+}
+.seongyu_form_field label .req {
+  color: #c2410c;
+  margin-left: 0.3rem;
+}
+.seongyu_form_field input[type="text"],
+.seongyu_form_field input[type="tel"],
+.seongyu_form_field input[type="email"],
+.seongyu_form_field select,
+.seongyu_form_field textarea {
+  width: 100%;
+  padding: 1.4rem 1.6rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.8rem;
+  background: #ffffff;
+  font-size: 1.55rem;
+  color: #0f1e36;
+  outline: none;
+}
+.seongyu_form_field input:focus,
+.seongyu_form_field select:focus,
+.seongyu_form_field textarea:focus {
+  border-color: #003147;
+}
+.seongyu_chip_group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.seongyu_chip_group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1rem 1.6rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: 1.45rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.seongyu_chip_group label:has(input:checked) {
+  border-color: #003147;
+  background: #003147;
+  color: #ffffff;
+}
+.seongyu_chip_group input {
+  accent-color: #a8894d;
+}
+.seongyu_submit_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.7rem 4rem;
+  border: 0;
+  border-radius: 0.8rem;
+  background: #003147;
+  color: #ffffff;
+  font-size: 1.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.seongyu_submit_btn:hover {
+  background: #0f1e36;
+}
+.seongyu_form_result {
+  display: none;
+  margin-top: 2.4rem;
+  padding: 2.4rem;
+  border-radius: 1.2rem;
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  color: #065f46;
+  font-size: 1.55rem;
+  line-height: 1.6;
+}
+.seongyu_form_result.show {
+  display: block;
+}
+@media (max-width: 768px) {
+  .seongyu_form_card {
+    padding: 2.6rem 2rem;
+  }
+  .seongyu_form_grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 9. Cases local cards */
+.seongyu_case_grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.4rem;
+  margin-top: 3rem;
+}
+.seongyu_case_card {
+  border: 1px solid #e2e8f0;
+  border-radius: 1.4rem;
+  padding: 3rem;
+  background: #ffffff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.seongyu_case_card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(15, 30, 54, 0.08);
+}
+.seongyu_case_card .case_top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+.seongyu_case_card .case_cat {
+  display: inline-block;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #003147;
+  background: #eef4f8;
+  padding: 0.45rem 1.2rem;
+  border-radius: 999px;
+}
+.seongyu_case_card .case_result {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #a8894d;
+}
+.seongyu_case_card h3 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0f1e36;
+  line-height: 1.4;
+  margin-bottom: 1.2rem;
+}
+.seongyu_case_card p {
+  font-size: 1.55rem;
+  color: #475569;
+  line-height: 1.65;
+  margin-bottom: 1.8rem;
+}
+.seongyu_case_card .case_partner {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid #f1f5f9;
+  font-size: 1.45rem;
+  color: #334155;
+}
+.seongyu_case_card .case_partner img {
+  width: 4.2rem;
+  height: 4.2rem;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+}
+@media (max-width: 768px) {
+  .seongyu_case_grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Disclaimer note */
+.seongyu_disclaimer {
+  margin-top: 3rem;
+  padding: 1.8rem 2.2rem;
+  border-radius: 1rem;
+  background: #f4f6f9;
+  font-size: 1.35rem;
+  color: #64748b;
+  line-height: 1.6;
+}
