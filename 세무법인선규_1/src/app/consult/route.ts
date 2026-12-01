@@ -1,5 +1,5 @@
-import { serveMirrorHtml } from "@/lib/serveMirror";
+import { servePageHtml } from "@/lib/servePage";
 
 export async function GET() {
-  return serveMirrorHtml("consult.html");
+  return servePageHtml("consult.html");
 }

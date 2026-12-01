@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { serveMirrorHtml } from "@/lib/serveMirror";
+import { servePageHtml } from "@/lib/servePage";
 
 const ALLOWED_SLUGS = new Set([
   "bookkeeping",
@@ -21,5 +21,5 @@ export async function GET(
   if (!ALLOWED_SLUGS.has(slug)) {
     return new Response("Not Found", { status: 404 });
   }
-  return serveMirrorHtml(`services/${slug}.html`);
+  return servePageHtml(`services/${slug}.html`);
 }
