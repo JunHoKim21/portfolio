@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import ReferencePageRenderer from "@/components/ReferencePageRenderer";
-import { getRefPage } from "@/lib/refPages";
+import VernoaPageRenderer from "@/components/VernoaPageRenderer";
+import { getVernoaPage } from "@/lib/vernoaPages";
 
 export function generateMetadata(): Metadata {
-  const page = getRefPage("index");
+  const page = getVernoaPage("index");
   return {
     title:
       page?.title ??
@@ -13,7 +13,7 @@ export function generateMetadata(): Metadata {
 }
 
 export default function HomePage() {
-  const page = getRefPage("index");
+  const page = getVernoaPage("index");
   if (!page) notFound();
-  return <ReferencePageRenderer page={page} />;
+  return <VernoaPageRenderer page={page} />;
 }

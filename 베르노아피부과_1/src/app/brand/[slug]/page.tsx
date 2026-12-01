@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import ReferencePageRenderer from "@/components/ReferencePageRenderer";
-import { getRefPage } from "@/lib/refPages";
+import VernoaPageRenderer from "@/components/VernoaPageRenderer";
+import { getVernoaPage } from "@/lib/vernoaPages";
 
 const SLUGS = ["philosophy", "space", "devices"];
 
@@ -15,7 +15,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const page = getRefPage(`brand/${slug}`);
+  const page = getVernoaPage(`brand/${slug}`);
   return { title: page?.title ?? "브랜드 | 베르노아 피부과의원" };
 }
 
@@ -25,7 +25,7 @@ export default async function BrandSubPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const page = getRefPage(`brand/${slug}`);
+  const page = getVernoaPage(`brand/${slug}`);
   if (!page) notFound();
-  return <ReferencePageRenderer page={page} />;
+  return <VernoaPageRenderer page={page} />;
 }

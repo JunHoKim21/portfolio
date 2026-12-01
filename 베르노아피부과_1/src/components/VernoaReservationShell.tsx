@@ -60,38 +60,21 @@ export default function VernoaReservationShell({
   } | null>(null);
 
   useEffect(() => {
-    const loadScript = (src: string) =>
-      new Promise<void>((resolve) => {
-        if (document.querySelector(`script[src="${src}"]`)) {
-          resolve();
-          return;
-        }
-        const s = document.createElement("script");
-        s.src = src;
-        s.async = false;
-        s.onload = () => resolve();
-        s.onerror = () => resolve();
-        document.body.appendChild(s);
-      });
-
-    (async () => {
-      await loadScript("https://code.jquery.com/jquery-1.11.3.min.js");
-      const w = window as unknown as {
-        jQuery?: (sel: string) => {
-          load: (url: string) => void;
-          on: (ev: string, fn: (this: HTMLElement) => void) => void;
-        };
-      };
-      if (w.jQuery) {
-        w.jQuery("#header").load("/html/header.html");
-        w.jQuery("#quick").load("/html/quick.html");
-        w.jQuery("#footer").load("/html/footer.html");
-        w.jQuery("#contact").load("/html/contact.html");
-        w.jQuery("#contact_form").load("/html/contact_form.html");
-        w.jQuery(".loc01 ul").load("/html/loc01.html");
-        w.jQuery(".loc02 ul").load("/html/loc02_05.html");
-      }
-    })();
+    const loadPartial = (sel: string, url: string) => {
+      const el = document.querySelector(sel);
+      if (!el) return;
+      fetch(url)
+        .then((r) => (r.ok ? r.text() : ""))
+        .then((html) => {
+          if (html) el.innerHTML = html;
+        })
+        .catch(() => {});
+    };
+    loadPartial("#header", "/vernoa/partials/header.html");
+    loadPartial("#quick", "/vernoa/partials/quick.html");
+    loadPartial("#footer", "/vernoa/partials/footer.html");
+    loadPartial(".loc01 ul", "/vernoa/partials/nav-depth1.html");
+    loadPartial(".loc02 ul", "/vernoa/partials/nav-reserve.html");
   }, []);
 
   const toggleInterest = (item: string) => {
@@ -143,14 +126,12 @@ export default function VernoaReservationShell({
 
   return (
     <>
-      <link rel="stylesheet" href="/common/css/common.css" />
-      <link rel="stylesheet" href="/common/css/sub.css" />
-      <link rel="stylesheet" href="/common/css/vernoa-theme.css" />
+      <link rel="stylesheet" href="/vernoa/css/vn-base.css" />
+      <link rel="stylesheet" href="/vernoa/css/vn-sub.css" />
+      <link rel="stylesheet" href="/vernoa/css/vn-theme.css" />
       <div id="header" />
-      <div id="contact" className="contact_ko" />
-      <div id="contact_form" />
       <div id="quick" />
-      <div id="sub" className="inquiry">
+      <div id="sub" className="vn-reservation">
         <div className="sub_visual">
           <div className="sv_title">
             <strong>
